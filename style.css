@@ -1,104 +1,157 @@
+/* Nothing here draws anything: boards, buttons, frames, paper and desk are paintings from Art/site. This file only puts them in place. */
 @font-face{font-family:Cinzel;src:url(/font/cinzel-en.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:CinzelTR;src:url(/font/cinzel-tr.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--face:Cinzel;--deep:#031013;--sea:#06201f;--ink:#dfe9e2;--soft:#a9c0ba;--moon:#f4e6bd;--ember:#ff8a3d;--line:#1d4744}
+:root{color-scheme:dark;--face:Cinzel;--night:#120b10;--ink:#f0dfbd;--gold:#f6d694;--brown:#33200f;--edge:max(5vw,20px,env(safe-area-inset-left,0px));--book:"Hoefler Text",Cochin,"Palatino Linotype",Palatino,Georgia,serif}
 :lang(tr){--face:CinzelTR}
+:lang(en){--face:Cinzel}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--moon);text-underline-offset:.2em}
-a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
-h1,h2,h3{font-family:var(--face),"Iowan Old Style",Georgia,serif;font-weight:700;color:var(--moon);line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(33px,4.6vw,56px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:clamp(22px,2.2vw,28px)}
-p{margin:.7em 0 0;max-width:62ch}
-.wrap{padding-inline:max(5vw,20px,env(safe-area-inset-left,0px));max-width:1400px;margin-inline:auto}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:19px/1.6 var(--book);overflow-x:clip}
+img,canvas{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.26em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+p{margin:.9em 0 0;text-wrap:pretty}
 
-.top{position:absolute;inset:0 0 auto;z-index:5}
-.top .wrap{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding-block:16px}
-.brand{font:700 20px/1.1 var(--face),Georgia,serif;color:var(--moon);text-decoration:none;margin-right:auto;padding-block:10px}
-.top nav{display:flex;gap:4px 22px;align-items:center}
-.top nav a{color:var(--ink);text-decoration:none;padding-block:10px;min-height:44px}
-.top nav a:hover{color:var(--moon);text-decoration:underline}
+/* boards and buttons */
+.hang,.plate,.tag{position:relative;display:block;flex:none;background:0 0/100% 100% no-repeat;color:var(--gold);text-decoration:none;font:italic 900 19px/1.1 var(--book);letter-spacing:.01em;transition:filter .25s}
+.hang b,.plate b,.tag b{position:absolute;translate:-50% -50%;white-space:nowrap;text-shadow:0 1px 1px #000,0 0 9px #000c}
+.hang:hover,.tag:hover{filter:brightness(1.22)}
+.hang{width:158px;aspect-ratio:1019/550;background-image:url(/img/sign.webp);transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+.hang b{left:50%;top:64%}
+.hang+.hang{animation-delay:-2.6s}
+@keyframes sway{0%,100%{rotate:-.8deg}50%{rotate:.8deg}}
+.plate{width:min(100%,420px);aspect-ratio:1535/500;background-image:url(/img/plate.webp)}
+.plate::before{content:"";position:absolute;inset:0;background:url(/img/plate_lit.webp) 0 0/100% 100%;opacity:0;transition:opacity .35s}
+.plate:hover::before,.plate:focus-visible::before{opacity:1}
+.plate:active{translate:0 2px}
+.plate b{left:49.3%;top:51.5%;font-size:24px}
+.tag{width:206px;aspect-ratio:1017/378;background-image:url(/img/tag.webp)}
+.tag b{left:63.5%;top:49%;font-size:18px}
 
-.hero{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#03101399 0,#03101300 22%,#03101300 46%,#031013cc 84%,#031013 100%)}
-.hero .wrap{width:100%;padding-block:0 clamp(36px,6vw,76px)}
-.hero .say{max-width:640px;margin-left:auto}
-.state{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;align-items:baseline}
-.state b{font:700 19px/1.3 var(--face),Georgia,serif;color:var(--deep);background:var(--moon);padding:12px 20px}
-.state span{color:var(--ink)}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:flex-end;gap:18px;padding:0 var(--edge)}
 
-.voyage{position:relative;margin-top:-2px;background:#04191a url(/img/sea.webp) center top/1024px;isolation:isolate}
-.voyage::before,.voyage::after{content:"";position:absolute;inset:-3px 0 auto;height:200px;background:linear-gradient(var(--deep),#03101300);z-index:0}
-.voyage::after{inset:auto 0 -3px;transform:scaleY(-1)}
-.voyage .wrap{position:relative;z-index:2;padding-block:clamp(60px,8vw,110px) clamp(80px,9vw,140px)}
-.voyage header{max-width:680px}
-.isle{display:grid;grid-template-columns:minmax(0,1.15fr) clamp(120px,15vw,210px) minmax(0,1fr);align-items:center;margin-top:clamp(56px,6vw,90px)}
-.isle img{grid-column:1;grid-row:1;width:100%}
-.isle div{grid-column:3;grid-row:1}
-.isle i{grid-column:2;grid-row:1;align-self:stretch}
-.isle:nth-of-type(even){grid-template-columns:minmax(0,1fr) clamp(120px,15vw,210px) minmax(0,1.15fr)}
-.isle:nth-of-type(even) img{grid-column:3}
-.isle:nth-of-type(even) div{grid-column:1}
-.route{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
-.route path{fill:none;stroke:#cfeee6;stroke-linecap:round}
-.route .plan{stroke-width:3;stroke-dasharray:1 14;opacity:.42}
-.route .wake{stroke-width:7;opacity:.2}
-.ship{position:absolute;left:0;top:0;width:clamp(86px,12vw,164px);z-index:3;pointer-events:none;will-change:transform}
-.ship img{width:100%;margin:-73% 0 0 -50%;transform-origin:50% 73%;animation:swell 6.6s ease-in-out infinite alternate}
-.ship.left img{scale:-1 1}
-@keyframes swell{from{rotate:-1.8deg}to{rotate:1.8deg}}
+/* the cabin */
+/* a little lower than the screen, so the rail below it shows that the story goes on */
+.cabin{position:relative;height:min(92vh,66.7vw);height:min(92svh,66.7vw);min-height:560px;overflow:hidden}
+.cabin picture,.cabin picture>*{position:absolute;inset:0;width:100%;height:100%}
+.cabin picture>*{object-fit:cover;object-position:60% 60%}
+.wall{position:absolute;z-index:2;left:var(--edge);top:50%;translate:0 -50%;width:min(29vw,560px)}
+.wall>img{width:min(80%,440px);margin-left:-3%}
+.lintel{display:none}
+.wall h1{font:italic 400 clamp(26px,2.5vw,48px)/1.2 var(--book);color:#f8e4b9;margin:.4em 0 0;text-wrap:balance;text-shadow:0 2px 14px #000}
+.wall h1 span{display:inline-block}
+.wall p{margin:.5em 0 0;font-size:clamp(18px,1.45vw,27px);line-height:1.4;text-shadow:0 1px 8px #000,0 0 3px #000}
+.wall .plate{margin:14px 0 0 -4%;width:min(100%,540px)}
+.wall .plate b{font-size:clamp(18px,1.62vw,30px)}
+.living{opacity:0;transition:opacity 1.2s}
+.living.awake{opacity:1}
+.beam{position:relative;z-index:2;height:clamp(40px,4.6vw,72px);margin-top:-1px;background:url(/img/beam.webp) 50% 0/auto 100% repeat-x;filter:brightness(.84) drop-shadow(0 12px 16px #000c)}
 
-.boss{background:var(--deep)}
-.boss .wrap{padding-block:clamp(40px,5vw,70px) 28px}
-.strip{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;padding:0 max(5vw,20px) 26px;scroll-snap-type:x proximity;scrollbar-color:var(--line) transparent}
-.strip img{flex:none;width:clamp(214px,23vw,330px);scroll-snap-align:center}
+/* the desk */
+.desk{overflow:clip}
+.desk,.page{background:url(/img/desk.webp) 50% 0/max(100%,1300px) auto}
+.tale,.road,.end{max-width:clamp(1180px,74vw,1660px);margin-inline:auto;padding-inline:var(--edge)}
+.tale,.road{display:grid;align-items:center;gap:clamp(20px,3vw,44px)}
+.tale{grid-template-columns:minmax(0,9fr) minmax(0,11fr);padding-top:clamp(50px,6vw,90px)}
+.road{grid-template-columns:minmax(0,10fr) minmax(0,10fr);padding-top:clamp(40px,5vw,76px)}
+/* what the sailor says aloud leans; what he only explains stands upright */
+.first{font-style:italic;font-size:clamp(25px,2.2vw,40px);line-height:1.22;text-wrap:balance}
+.spoken{display:none}
+.aside{font-size:.84em;opacity:.78}
+.note p:not(.first),.end p:not(.first){text-wrap:pretty}
+.shore,.field{position:relative}
+.frame{position:relative;width:100%;pointer-events:none;filter:drop-shadow(0 16px 18px #000b)}
+.opening{position:absolute;inset:8%}
+.field .opening{inset:7.6%}
+.opening>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.field .opening::after{content:"";box-shadow:inset 0 0 34px 6px #1c0d06d9,inset 0 9px 16px #000b}      /* the picture lies deeper than its frame */
+.spyglass{width:56%;right:-7%;bottom:-13%}
+.candle{width:30%;right:-5%;bottom:-4%}
+.coins{width:170px;right:max(var(--edge),1%);bottom:24%}
+.spyglass,.candle,.coins{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 12px 10px #000a)}
 
-.tale{position:relative;margin-top:clamp(50px,6vw,90px)}
-.panels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.panels img{width:100%;height:clamp(300px,42vw,620px);object-fit:cover}
-.tale .wrap{padding-block:clamp(28px,4vw,52px)}
+/* a short sheet, and one as long as its text: torn top, middle, torn end */
+.note,.paper{position:relative;color:var(--brown);filter:drop-shadow(0 14px 16px #000a)}
+.note,.end{font-size:clamp(20px,1.36vw,26px);line-height:1.5}
+.note{padding:14.5% 13% 15%}
+.note::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/note.webp) 0 0/100% 100% no-repeat}
+.road .note::before{scale:-1 1}      /* two sheets never tear alike */
+.note p:first-child{margin-top:0}
+.paper::before,.paper::after{content:"";display:block;background:0 0/100% 100% no-repeat}
+.paper::before{aspect-ratio:1010/330;background-image:url(/img/paper_top.webp);margin-bottom:-1px}
+.paper::after{aspect-ratio:1010/342;background-image:url(/img/paper_end.webp);margin-top:-1px}
+.paper>div{display:flow-root;position:relative;z-index:1;padding:0 13%;background:url(/img/paper_mid.webp) 0 0/100% auto;background-repeat:no-repeat round}
+.paper>div>:first-child{margin-top:-24%}
+.paper>div>:last-child{margin-bottom:-22%}
+.paper a{color:#7a2a12}
 
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);padding-block:clamp(40px,5vw,76px)}
-.two ul{margin:14px 0 0;padding:0;list-style:none}
-.two li{padding:12px 0;border-top:1px solid var(--line)}
-.pay{background:#0a2b29}
-.never{grid-column:1/-1;font:700 clamp(21px,2.5vw,31px)/1.35 var(--face),Georgia,serif;color:var(--moon);max-width:30em}
+.end{text-align:center;padding-block:clamp(60px,8vw,120px) clamp(50px,6vw,90px);position:relative}
+.end .first{color:#f8e4b9}
+.end p{max-width:27em;margin-inline:auto;text-shadow:0 1px 5px #000,0 0 2px #000}
+.end .plate{margin:26px auto 10px}
+footer{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:14px 22px;padding:10px var(--edge) 34px}
+footer small{grid-column:1/-1;text-align:center;font-size:14px;margin-top:12px;text-shadow:0 1px 3px #000}
 
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:16px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:30px 44px;align-items:center}
-footer a{color:var(--ink);padding-block:10px}
-footer small{font-size:14px;flex-basis:100%}
-
-.page{background:var(--deep)}
-.page .top{position:static;border-bottom:1px solid var(--line)}
-.page main{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 80px}
-.page h1{font-size:clamp(30px,4vw,44px)}
-.page h2{font-size:24px;margin-top:1.9em}
-.page h3{font-size:19px;margin-top:1.4em}
+/* support, privacy, terms */
+.page .top{position:static;align-items:flex-start;max-width:900px;margin:auto}
+.brand{margin-right:auto}
+.brand img{width:118px;margin-top:8px}
+.page main{max-width:900px;margin:6px auto 0;font-size:19px}
+.page h1,.page h2,.page h3{font-family:var(--face),Georgia,serif;font-weight:700;line-height:1.18;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(28px,4vw,42px)}
+.page h2{font-size:23px;margin-top:1.7em}
+.page h3{font-size:19px;margin-top:1.3em}
 .page li{margin-top:.5em}
 .page ul{padding-left:1.2em}
-.mail{display:block;font:700 clamp(20px,3.4vw,30px)/1.3 var(--face),Georgia,serif;margin:22px 0 6px;overflow-wrap:anywhere}
-.qa{border-top:1px solid var(--line);padding:18px 0 20px;margin:0}
-.qa>strong:first-child{display:block;font:700 19px/1.35 var(--face),Georgia,serif;color:var(--moon);margin-bottom:5px}
-.qa{max-width:none}
+.mail{display:block;font:600 clamp(20px,3vw,27px)/1.3 var(--book);margin:16px 0 6px;overflow-wrap:anywhere}
+.qa{margin-top:1.7em}
+.qa>strong:first-child{display:block;font:700 21px/1.3 var(--book);margin-bottom:7px}
+.page footer{padding-top:44px}
 
 @media(max-width:760px){
-.voyage .wrap{padding-bottom:190px}
-.hero{min-height:88vh}
-.hero>img{object-position:5% 50%}
-.top nav{gap:2px 16px}
-.top nav a.far{display:none}
-.isle,.isle:nth-of-type(even){grid-template-columns:minmax(0,1fr) 84px;margin-top:168px;row-gap:16px}
-.isle:first-of-type{margin-top:72px}
-.isle:nth-of-type(even){grid-template-columns:84px minmax(0,1fr)}
-.isle img,.isle div{grid-column:1}.isle i{grid-column:2;grid-row:1/3}
-.isle:nth-of-type(even) img,.isle:nth-of-type(even) div{grid-column:2}.isle:nth-of-type(even) i{grid-column:1}
-.isle div{grid-row:2}
-.isle:nth-of-type(even) div{grid-row:2}
-.panels{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
-.panels img{flex:none;width:64vw;height:90vw;scroll-snap-align:center}
-.two{grid-template-columns:minmax(0,1fr)}
+body{font-size:18px}
+.hang{width:112px}.hang b{font-size:15.5px}
+.page .top{gap:10px;padding-inline:14px}
+.note,.end{font-size:20px}
+.plate b{font-size:21px}
+.tale,.road{grid-template-columns:minmax(0,1fr);gap:26px;padding-inline:14px}
+.note{padding:17% 13% 18%}
+.road .note{padding-block:19% 20%}
+.road .note::before{background-image:url(/img/note_tall.webp)}
+.spoken{display:block;text-align:center;font-size:27px;color:#f8e4b9;text-shadow:0 1px 5px #000,0 0 2px #000;margin:0 auto;max-width:15em}
+.tale .note .first{display:none}
+.tale .note .first+p{margin-top:0}
+.road .field{order:-1}
+.spyglass{right:-3%}
+.candle{right:-1%}
+.first{font-size:25px}
+.tag{width:158px}.tag b{font-size:15.5px}
+.page .paper>div{padding-inline:10%}
+.brand img{width:84px}
 }
-@media(prefers-reduced-motion:reduce){.ship img{animation:none}}
+/* the cabin upright: its wall goes on above the painting (the same picture, mirrored), so every word stands on dark timber */
+@media(max-width:760px),(max-width:1000px) and (orientation:portrait){
+.top{justify-content:space-between;padding-inline:12px}
+.cabin{--wall:clamp(64px,9svh,120px);height:min(94svh,185vw + var(--wall));min-height:560px}
+.cabin picture{inset:var(--wall) 0 0;height:auto}
+.cabin picture>*,.lintel{object-position:54% 100%}
+.lintel{display:block;position:absolute;left:0;bottom:calc(100% - var(--wall));width:100%;height:calc(100% - var(--wall));object-fit:cover;scale:1 -1}
+.wall{inset:max(18px,2.6svh) 0 2px;translate:none;width:auto;padding-inline:20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.wall>img{width:min(46vw,23svh,330px);margin:0}
+.wall h1{font-size:clamp(26px,4.4vw,38px);margin-top:.1em}
+.wall p{margin-top:.15em;font-size:clamp(18px,2.7vw,24px);line-height:1.3}
+.wall .plate{margin:auto 0 0;width:min(74vw,380px)}
+.wall .plate b{font-size:clamp(18px,2.6vw,24px)}
+footer{grid-template-columns:repeat(2,auto)}
+.coins{position:static;width:136px;margin:26px auto 0}
+}
+@media(max-width:760px){.page .top{justify-content:flex-end}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.cabin{height:min(97svh,185vw)}.wall br{display:none}.wall>img{width:min(25vw,17svh)}.hang{width:134px}}
+/* a phone with the browser's bars showing: one line instead of two */
+@media(max-width:760px) and (max-height:720px){.wall{padding-inline:10px}.wall br{display:none}.wall p{font-size:17px}.wall>img{width:min(42vw,22svh)}}
+/* on a wide, low screen the moon stands high: the boards hang over the middle window and leave it alone */
+@media(min-aspect-ratio:3/2) and (min-width:1001px){body:not(.page) .top{padding-right:24.5vw}}
+@media(min-aspect-ratio:17/10) and (min-width:1001px){.cabin picture>*{object-position:60% 46%}}
+/* a phone on its side */
+@media(max-height:480px) and (orientation:landscape){body:not(.page) .top{gap:10px;padding-right:36.5vw}.cabin{height:100svh;min-height:320px}.wall{width:35vw}.wall>img{width:min(32svh,130px)}.wall h1{font-size:21px}.wall p{font-size:16px;margin-top:.2em}.wall .plate{width:236px;margin-top:8px}.wall .plate b{font-size:16px}.hang{width:112px}.hang b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.living{display:none}.hang{animation:none}}
